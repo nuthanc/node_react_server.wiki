@@ -25,3 +25,25 @@
 ### Purpose of LocalTunnel
 * Sendgrid needs an IP(more specifically domain name) to send over to
 * Local tunnel solves that issue for us(npm package name localtunnel)
+
+### Passport
+* Passport is an authentication middleware for Node that authenticates requests
+* passport.initialize() initializes the authentication module
+* passport.session() is another middleware that alters the request object and change the 'user' value that is currently the session id (from the client cookie) into the true deserialized user object
+* To allow this to work correctly you must include serializeUser and deserializeUser functions in your custom code
+
+### OAuth flow
+* https://app.diagrams.net/?mode=github#Uhttps%3A%2F%2Fraw.githubusercontent.com%2FStephenGrider%2FFullstackReactCode%2Fmaster%2Fdiagrams%2F02%2Fdiagrams.xml
+* Diagram 3
+* User clicks on Login
+* This directs to localhost:5000/auth/google
+* Express server forwards user's request to Google using Passport's authenticate with scope provided as profile and email
+* Google asks User if they grant permission
+* If the User grants permission, it directs to localhost:5000/auth/google/callback?code=456 (callbackURL provided in GoogleStrategy)
+* Express server puts the User on hold and takes the **code** from the URL
+* Then it sends a request to Google with code included
+* Google sees the code in URL, replies with details about this User
+* Express server gets User details and creates new record in database(User profile, accessToken etc is obtained in callback of GoogleStrategy)
+* Set user ID in cookie for this user using Passport's serializeUser(user argument in this is provided from done function of GoogleStrategy) and kicks User back to localhost:3000
+* When the User makes a follow-up request, the cookie gets automatically included with the request
+* Then the Express server sees Cookie with user id(ex. 123) and authenticates it
