@@ -11,6 +11,20 @@
 * We are interested in email and URL of click event in the above object
 * The URL contains the surveyId and the choice
 
+### Moongoose Model
+* Model == Collection(table)
+* Model Instance or Record == { id:1, name: "anna" }
+* Diagram link: https://app.diagrams.net/?mode=github#Uhttps%3A%2F%2Fraw.githubusercontent.com%2FStephenGrider%2FFullstackReactCode%2Fmaster%2Fdiagrams%2F02%2Fdiagrams.xml
+* Users Collection can have different properties (D 6-2)
+* But mongoose removes the above ability
+* Schema will describe how the properties will look like
+* mongoose model's 1st argument is the name of the collection and 2nd argument is schema
+* mongoose.model creates a new Collection
+* model does not override (Create once, use anywhere)
+* Pull a schema out of mongoose using mongoose.model with only one argument
+* new User creates a new instance of the User which represents a record
+* Persisted using save method
+
 ### Models
 * 
 
