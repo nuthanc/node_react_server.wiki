@@ -61,3 +61,10 @@
 * Set user ID in cookie for this user using Passport's serializeUser(user argument in this is provided from done function of GoogleStrategy) and kicks User back to localhost:3000
 * When the User makes a follow-up request, the cookie gets automatically included with the request
 * Then the Express server sees Cookie with user id(ex. 123) and authenticates it
+
+### After OAuth flow
+* Request sent to route handler
+* Cookie-session extracts the cookie and sends it to Passport
+* Passport Pulls user-id out of cookie data
+* Id is sent to deserializeUser where user is obtained from user-id
+* User model instance added to req.user
