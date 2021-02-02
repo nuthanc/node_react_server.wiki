@@ -68,3 +68,8 @@
 * Passport Pulls user-id out of cookie data
 * Id is sent to deserializeUser where user is obtained from user-id
 * User model instance added to req.user
+
+### Logging Out Users
+* In authRoutes.js, /api/logout route handler
+* req.logout is another function automatically attached by passport to req
+* It takes the cookie and kills the id contained in the cookie
