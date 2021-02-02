@@ -64,8 +64,8 @@
 
 ### After OAuth flow
 * Request sent to route handler
-* Cookie-session extracts the cookie and sends it to Passport
-* Passport Pulls user-id out of cookie data
+* Cookie-session extracts the data out of the cookie and assigns it to req.session
+* Passport looks at req.session and pulls user-id out of req.session
 * Id is sent to deserializeUser where user is obtained from user-id
 * User model instance added to req.user
 
