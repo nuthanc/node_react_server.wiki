@@ -79,5 +79,5 @@
 ### Updating responded property using updateOne
 * We are using updateOne instead of findOne
 * We are doing this because we want to put the burden on Mongo and not on Express server, as there are too many recipients per Survey
-* So we are using updateOne in which entire update is taken care in the Mongo world without pulling into Express
+* So we are using updateOne in which the entire update is taken care of in the Mongo world without pulling into Express
 * updateOne's 1st argument is an object finding the match, 2nd argument is the object with the update
