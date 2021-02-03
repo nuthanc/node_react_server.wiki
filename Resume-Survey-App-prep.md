@@ -27,8 +27,8 @@
 
 ### Models
 * User model has **googleId(String) and credits(Number, default of 0)** as fields
-* Survey model has **title(String), body(String), subject(String), recipients(RecepientSchema),yes(Number), no(Number), _user(Object, ref:User), dateSent(Date) and dateResponded(Date)
-* Recipient model has email(String) and responded(Boolean, default 0f false)
+* Survey model has **title(String), body(String), subject(String), recipients(RecepientSchema),yes(Number), no(Number), _user(Object, ref:User), dateSent(Date) and dateResponded(Date)**
+* Recipient model has **email(String) and responded(Boolean, default 0f false)**
 
 ### App flow (Now check this flow in the code)
 * Our User creates a survey with a simple yes/no question
